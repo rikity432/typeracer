@@ -1,0 +1,131 @@
+@import url('https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400..900;1,400..900&family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap');
+
+:root {
+  color-scheme: light;
+
+  --font-body: 'Nunito', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  --font-heading: 'Alegreya', Georgia, 'Times New Roman', Times, serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  line-height: 1.4;
+  background: #f5f4f5;
+  color: #111827;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+}
+
+.siteHeader {
+  background: #ff8400;
+  color: #ffffff;
+}
+
+.siteFooter {
+  background: #111011;
+  color: #ffffff;
+}
+
+.sideCard {
+  background: #111011;
+  border: 0;
+}
+
+.mainCard {
+  border: 0;
+}
+
+.statBox {
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 12px;
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.statLabel {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.statValue {
+  font-size: 20px;
+  font-weight: 650;
+  margin-top: 4px;
+  color: #ffffff;
+}
+
+.prompt {
+  font-size: 18px;
+  padding: 12px;
+  border-radius: 12px;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  min-height: 92px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.promptChar {
+  display: inline;
+}
+
+.promptChar.correct {
+  color: #065f46;
+  background: #d1fae5;
+  border-radius: 4px;
+}
+
+.promptChar.incorrect {
+  color: #991b1b;
+  background: #fee2e2;
+  border-radius: 4px;
+}
+
+.promptChar.current {
+  outline: 2px solid #111827;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.typingInput {
+  border-radius: 12px;
+  resize: vertical;
+}
+
+.hint {
+  margin-top: 8px;
+  color: #374151;
+  font-size: 13px;
+}
+
+
+.resultBox {
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 12px;
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.resultLabel {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.resultValue {
+  font-size: 22px;
+  font-weight: 650;
+  margin-top: 4px;
+  color: #ffffff;
+}

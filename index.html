@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Type Speed Test</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="siteHeader py-4">
+      <div class="container">
+        <div class="d-flex align-items-center justify-content-between gap-2">
+          <h1 class="h3 m-0">Type Speed Test</h1>
+          <button
+            type="button"
+            class="btn btn-outline-light"
+            data-bs-toggle="modal"
+            data-bs-target="#instructionsModal"
+          >
+            Instructions
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container my-4">
+      <div class="row g-3">
+        <aside class="col-12 col-lg-3 order-2 order-lg-1" aria-label="Test settings">
+          <div class="card h-100 sideCard">
+            <div class="card-body">
+              <div class="d-flex flex-wrap gap-2 align-items-end justify-content-between">
+                <div class="d-flex flex-wrap gap-2 align-items-end">
+                  <label class="form-label m-0">
+                    <span class="d-block small">Duration</span>
+                    <select id="durationSelect" class="form-select" aria-label="Test duration">
+                      <option value="15">15s</option>
+                      <option value="30" selected>30s</option>
+                      <option value="60">60s</option>
+                    </select>
+                  </label>
+
+                  <label class="form-label m-0">
+                    <span class="d-block small">Difficulty</span>
+                    <select id="difficultySelect" class="form-select" aria-label="Difficulty">
+                      <option value="easy" selected>Easy</option>
+                      <option value="medium">Medium</option>
+                      <option value="hard">Hard</option>
+                    </select>
+                  </label>
+                </div>
+
+                <div class="d-flex gap-2">
+                  <button id="startBtn" type="button" class="btn btn-light">Start</button>
+                  <button id="stopBtn" type="button" class="btn btn-outline-light" disabled>Stop</button>
+                  <button id="newTextBtn" type="button" class="btn btn-outline-light">New text</button>
+                  <button id="restartBtn" type="button" class="btn btn-light">Restart</button>
+                </div>
+              </div>
+
+              <hr class="border-light opacity-50 my-3" />
+
+              <div class="row g-2" aria-label="Live stats">
+                <div class="col-6">
+                  <div class="statBox">
+                    <div class="statLabel">Time</div>
+                    <div class="statValue"><span id="timeLeft">30</span>s</div>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div class="statBox">
+                    <div class="statLabel">WPM</div>
+                    <div class="statValue" id="wpm">0</div>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div class="statBox">
+                    <div class="statLabel">Accuracy</div>
+                    <div class="statValue"><span id="accuracy">100</span>%</div>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div class="statBox">
+                    <div class="statLabel">Correct</div>
+                    <div class="statValue" id="correctChars">0</div>
+                  </div>
+                </div>
+              </div>
+
+              <p class="small mt-3 mb-0 text-white-50">Press Start to begin, then type.</p>
+            </div>
+          </div>
+        </aside>
+
+        <section class="col-12 col-md-8 col-lg-6 order-1 order-lg-2" aria-label="Typing test">
+          <div class="card h-100 mainCard">
+            <div class="card-body">
+              <div id="prompt" class="prompt" role="textbox" aria-readonly="true"></div>
+              <div class="mt-3">
+                <label class="visually-hidden" for="typingInput">Typing input</label>
+                <textarea
+                  id="typingInput"
+                  class="form-control typingInput"
+                  rows="3"
+                  placeholder="Start typing here…"
+                  autocomplete="off"
+                  autocapitalize="off"
+                  autocorrect="off"
+                  spellcheck="false"
+                ></textarea>
+                <div class="hint mt-2" id="statusHint">Press Restart to begin.</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <aside class="col-12 col-md-4 col-lg-3 order-3" aria-label="Results">
+          <div class="card h-100 sideCard">
+            <div class="card-body">
+              <h2 class="h6 text-white mb-3">Results</h2>
+              <div id="results" class="results" hidden>
+                <div class="row g-2">
+                  <div class="col-12">
+                    <div class="resultBox">
+                      <div class="resultLabel">Time (s)</div>
+                      <div class="resultValue" id="finalTime">0.00</div>
+                    </div>
+                  </div>
+                  <div class="col-12">
+                    <div class="resultBox">
+                      <div class="resultLabel">WPM</div>
+                      <div class="resultValue" id="finalWpm">0</div>
+                    </div>
+                  </div>
+                  <div class="col-12">
+                    <div class="resultBox">
+                      <div class="resultLabel">Difficulty</div>
+                      <div class="resultValue" id="finalDifficulty">Easy</div>
+                    </div>
+                  </div>
+                  <div class="col-12">
+                    <div class="resultBox">
+                      <div class="resultLabel">Accuracy</div>
+                      <div class="resultValue"><span id="finalAccuracy">100</span>%</div>
+                    </div>
+                  </div>
+                  <div class="col-12">
+                    <div class="resultBox">
+                      <div class="resultLabel">Correct chars</div>
+                      <div class="resultValue" id="finalCorrectChars">0</div>
+                    </div>
+                  </div>
+                  <div class="col-12">
+                    <div class="resultBox">
+                      <div class="resultLabel">Typed chars</div>
+                      <div class="resultValue" id="finalTypedChars">0</div>
+                    </div>
+                  </div>
+                </div>
+                <p class="small text-white-50 mt-3 mb-0">Accuracy is character-by-character against the prompt.</p>
+              </div>
+              <div id="resultsPlaceholder" class="text-white-50 small">
+                Results appear when you stop the test.
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="siteFooter py-3">
+      <div class="container">
+        <small>Local demo. No data is sent anywhere.</small>
+      </div>
+    </footer>
+
+    <div
+      class="modal fade"
+      id="instructionsModal"
+      tabindex="-1"
+      aria-labelledby="instructionsModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title h5" id="instructionsModalLabel">How to use</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <ol class="mb-0">
+              <li>Select a <strong>Duration</strong> and <strong>Difficulty</strong>.</li>
+              <li>Click <strong>Start</strong> to begin the test.</li>
+              <li>Type the sample text as accurately as possible.</li>
+              <li>Click <strong>Stop</strong> when you are finished (or wait for the timer).</li>
+              <li>Your <strong>Time</strong>, <strong>WPM</strong>, <strong>Difficulty</strong>, and <strong>Accuracy</strong> show in Results.</li>
+            </ol>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+      crossorigin="anonymous"
+    ></script>
+    <script src="app.js"></script>
+  </body>
+</html>
